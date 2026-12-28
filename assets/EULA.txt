@@ -1,0 +1,45 @@
+CONTRATO DE LICENCIA DE USUARIO FINAL (EULA)
+StockFlow - Version 1.0.0
+
+Lea este contrato con atencion antes de instalar o usar el software. Al instalar, copiar o usar StockFlow, usted acepta quedar obligado por estos terminos. Si no esta de acuerdo, no instale ni use el Software.
+
+1. TITULAR
+El Software es propiedad de TecnoCode, con domicilio en Tegucigalpa, Honduras.
+
+2. LICENCIA OTORGADA
+TecnoCode le concede una licencia limitada, no exclusiva, intransferible y no sublicenciable para instalar y usar el Software, sin limite de equipos dentro de su organizacion, unicamente para la gestion interna de inventario. La licencia es de uso: no se le vende ni se le transfiere el Software ni su codigo.
+
+3. RESTRICCIONES
+Usted no puede: (a) copiar, modificar o crear obras derivadas del Software; (b) descompilar, desensamblar o intentar obtener el codigo fuente, salvo lo que la ley permita expresamente; (c) vender, alquilar, prestar o distribuir el Software a terceros; (d) eludir los controles de acceso, los roles de usuario o las medidas de seguridad del Software; (e) usar el Software para fines ilicitos.
+
+4. PROPIEDAD INTELECTUAL
+El Software, su diseno, codigo, marcas y documentacion son propiedad de TecnoCode y estan protegidos por las leyes de propiedad intelectual. Esta licencia no le otorga ningun derecho de propiedad sobre ellos. Los datos de inventario que usted registre le pertenecen a usted.
+
+5. CUENTAS Y SEGURIDAD
+Usted es responsable de asignar los roles de administrador y bodeguero, de mantener la confidencialidad de las credenciales y de todas las acciones realizadas con las cuentas de su organizacion. Notifique a TecnoCode cualquier uso no autorizado.
+
+6. SERVICIOS DE TERCEROS Y CONEXION A INTERNET
+El Software requiere conexion a internet y utiliza servicios de terceros para autenticacion, base de datos, envio de correos y notificaciones. Su disponibilidad y condiciones dependen de esos proveedores, y TecnoCode no responde por interrupciones, cambios o costos de esos servicios.
+
+7. DATOS Y PRIVACIDAD
+El Software almacena datos de inventario y datos basicos de los usuarios (nombre, correo y telefono) en la infraestructura del servicio de base de datos configurado para su organizacion. Usted es responsable de contar con la autorizacion de las personas cuyos datos registre y de realizar respaldos periodicos de su informacion.
+
+8. ACTUALIZACIONES Y SOPORTE
+TecnoCode podra publicar actualizaciones que corrijan errores o anadan funciones. El soporte tecnico, si existe, se rige por el acuerdo que usted tenga con TecnoCode. Sin un acuerdo de soporte, TecnoCode no esta obligado a prestarlo.
+
+9. GARANTIA LIMITADA
+El Software se entrega "tal cual", sin garantias de ningun tipo, expresas o implicitas, incluida la ausencia de errores o el funcionamiento ininterrumpido. El Software es una herramienta de apoyo y no sustituye el conteo fisico ni la verificacion de existencias, vencimientos o dosificacion de productos.
+
+10. LIMITACION DE RESPONSABILIDAD
+En la medida que la ley lo permita, TecnoCode no sera responsable por danos indirectos, perdida de datos, perdida de ingresos o interrupcion de actividades derivados del uso del Software. La responsabilidad total de TecnoCode no excedera el monto que usted haya pagado por la licencia.
+
+11. TERMINACION
+Esta licencia termina automaticamente si usted incumple estos terminos. Al terminar, debe dejar de usar el Software y desinstalarlo. Usted puede terminar la licencia en cualquier momento desinstalando el Software.
+
+12. LEY APLICABLE
+Este contrato se rige por las leyes de la Republica de Honduras. Cualquier controversia se sometera a los tribunales competentes de Tegucigalpa, Honduras.
+
+13. CONTACTO
+soportetecnocode@gmail.com
+
+Al hacer clic en "Acepto" o al instalar el Software, usted confirma que ha leido y aceptado este contrato.

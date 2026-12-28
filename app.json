@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "StockFlow Escritorio",
+    "slug": "stockflow-desktop",
+    "version": "1.0.0",
+    "platforms": ["web"],
+    "icon": "./assets/stockflow-icon.png",
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "name": "StockFlow Escritorio",
+      "shortName": "StockFlow",
+      "description": "Gestión inteligente de inventario y almacenes",
+      "themeColor": "#121952",
+      "backgroundColor": "#F8FAFC"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/stockflow-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#121952",
+          "dark": {
+            "image": "./assets/stockflow-icon.png",
+            "backgroundColor": "#121952"
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "desktop": true
+    }
+  }
+}
