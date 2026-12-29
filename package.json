@@ -1,6 +1,6 @@
 {
   "name": "stockflow-desktop",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "productName": "StockFlow",
   "description": "Gestión de inventario y almacenes para Windows.",
   "author": "StockFlow",
@@ -48,11 +48,31 @@
   "build": {
     "appId": "com.tecnocode.stockflow",
     "productName": "StockFlow",
-    "extraMetadata": { "main": "electron/main.cjs" },
-    "directories": { "output": "release" },
+    "extraMetadata": {
+      "main": "electron/main.cjs"
+    },
+    "directories": {
+      "output": "release"
+    },
     "artifactName": "StockFlow-Setup-${version}.${ext}",
-    "extraResources": [{ "from": "dist", "to": "dist" }],
-    "win": { "target": ["nsis"], "publish": [{ "provider": "github", "owner": "Vikthor-67", "repo": "StockFlow-escritorio" }] },
+    "extraResources": [
+      {
+        "from": "dist",
+        "to": "dist"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "publish": [
+        {
+          "provider": "github",
+          "owner": "Vikthor-67",
+          "repo": "StockFlow-escritorio"
+        }
+      ]
+    },
     "nsis": {
       "oneClick": false,
       "perMachine": false,

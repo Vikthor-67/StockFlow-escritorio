@@ -6,6 +6,8 @@ contextBridge.exposeInMainWorld('stockflowDesktop', {
     ipcRenderer.on('stockflow:update-status', listener);
     return () => ipcRenderer.removeListener('stockflow:update-status', listener);
   },
+  getUpdateStatus: () => ipcRenderer.invoke('stockflow:get-update-status'),
   notifyLoginSuccess: () => ipcRenderer.send('stockflow:login-success'),
-  installUpdate: () => ipcRenderer.send('stockflow:install-update'),
+  checkForUpdates: () => ipcRenderer.send('stockflow:check-updates'),
+  downloadUpdate: () => ipcRenderer.send('stockflow:download-update'),
 });

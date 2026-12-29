@@ -96,34 +96,71 @@ function createWindow(port) {
 }
 
 let mainWindow;
+let updateStatus = { status: 'none', message: '', percent: 0 };
 let updateDownloaded = false;
 
-function sendUpdateStatus(status, message) {
+function sendUpdateStatus(status, message, percent = 0) {
+  updateStatus = { status, message, percent };
   if (mainWindow && !mainWindow.isDestroyed()) {
-    mainWindow.webContents.send('stockflow:update-status', { status, message });
+    mainWindow.webContents.send('stockflow:update-status', updateStatus);
   }
 }
 
-autoUpdater.autoDownload = true;
-autoUpdater.autoInstallOnAppQuit = true;
-autoUpdater.on('checking-for-update', () => sendUpdateStatus('checking', 'Buscando actualizaciones...'));
-autoUpdater.on('update-available', () => sendUpdateStatus('downloading', 'Descargando actualizacion...'));
-autoUpdater.on('update-not-available', () => sendUpdateStatus('none', ''));
-autoUpdater.on('download-progress', (progress) => sendUpdateStatus('downloading', `Descargando actualizacion: ${Math.round(progress.percent)}%`));
-autoUpdater.on('update-downloaded', () => {
+async function checkForUpdates() {
+  if (!app.isPackaged) return;
+  writeStartupLog('Checking for updates');
+  try {
+    await autoUpdater.checkForUpdates();
+  } catch (error) {
+    writeStartupLog('Update check failed', { message: error.message });
+    sendUpdateStatus('error', 'No se pudo buscar actualizaciones. Intenta de nuevo.');
+  }
+}
+
+autoUpdater.autoDownload = false;
+autoUpdater.autoInstallOnAppQuit = false;
+autoUpdater.on('checking-for-update', () => {
+  writeStartupLog('Updater checking');
+  sendUpdateStatus('checking', 'Buscando actualizaciones...');
+});
+autoUpdater.on('update-available', (info) => {
+  writeStartupLog('Update available', { version: info.version });
+  sendUpdateStatus('available', 'Hay una actualización (' + info.version + ') disponible.');
+});
+autoUpdater.on('update-not-available', (info) => {
+  writeStartupLog('No update available', { version: info.version });
+  sendUpdateStatus('none', '');
+});
+autoUpdater.on('download-progress', (progress) => {
+  const percent = Math.round(progress.percent);
+  sendUpdateStatus('downloading', 'Descargando actualización: ' + percent + '%', percent);
+});
+autoUpdater.on('update-downloaded', (info) => {
   updateDownloaded = true;
-  sendUpdateStatus('ready', 'Actualizacion lista para instalar');
+  writeStartupLog('Update downloaded; restarting to install', { version: info.version });
+  sendUpdateStatus('installing', 'Descarga completa. StockFlow se reiniciará para instalar la actualización.');
+  setTimeout(() => autoUpdater.quitAndInstall(false, true), 1500);
 });
 autoUpdater.on('error', (error) => {
   writeStartupLog('Updater error', { message: error.message });
-  sendUpdateStatus('error', 'No se pudo buscar o descargar la actualizacion');
+  sendUpdateStatus('error', 'No se pudo buscar o descargar la actualización. Intenta de nuevo.');
 });
 
+ipcMain.handle('stockflow:get-update-status', () => updateStatus);
 ipcMain.on('stockflow:login-success', () => {
-  if (app.isPackaged) void autoUpdater.checkForUpdates().catch((error) => writeStartupLog('Update check failed', { message: error.message }));
+  void checkForUpdates();
 });
-ipcMain.on('stockflow:install-update', () => {
-  if (updateDownloaded) autoUpdater.quitAndInstall();
+ipcMain.on('stockflow:check-updates', () => {
+  void checkForUpdates();
+});
+ipcMain.on('stockflow:download-update', () => {
+  if (updateStatus.status !== 'available') return;
+  writeStartupLog('User started update download');
+  sendUpdateStatus('downloading', 'Iniciando descarga...', 0);
+  void autoUpdater.downloadUpdate().catch((error) => {
+    writeStartupLog('Update download failed', { message: error.message });
+    sendUpdateStatus('error', 'No se pudo descargar la actualización. Intenta de nuevo.');
+  });
 });
 
 app.whenReady().then(async () => {

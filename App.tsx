@@ -239,17 +239,38 @@ function AppNavigation({
 }
 
 function UpdateNotice() {
-  const [status, setStatus] = useState<{ status: string; message: string } | null>(null);
+  const [status, setStatus] = useState<{ status: string; message: string; percent?: number } | null>(null);
 
-  useEffect(() => window.stockflowDesktop?.onUpdateStatus(setStatus), []);
+  useEffect(() => {
+    const desktop = window.stockflowDesktop;
+    if (!desktop) return;
+    const unsubscribe = desktop.onUpdateStatus(setStatus);
+    void desktop.getUpdateStatus().then(setStatus).catch(() => undefined);
+    return unsubscribe;
+  }, []);
 
   if (!status || status.status === 'none' || status.status === 'checking') return null;
+
   return (
-    <div style={{ position: 'fixed', right: 20, bottom: 20, zIndex: 9999, display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderRadius: 12, background: '#1E293B', color: '#F8FAFC', boxShadow: '0 8px 24px rgba(0,0,0,.3)', fontFamily: 'Segoe UI, sans-serif' }}>
-      <span>{status.message}</span>
-      {status.status === 'ready' && (
-        <button onClick={() => window.stockflowDesktop?.installUpdate()} style={{ border: 0, borderRadius: 8, padding: '9px 12px', background: '#2563EB', color: 'white', cursor: 'pointer' }}>
-          Instalar y reiniciar
+    <div role="status" aria-live="polite" style={{ position: 'fixed', right: 20, bottom: 20, zIndex: 9999, width: 360, maxWidth: 'calc(100vw - 40px)', boxSizing: 'border-box', padding: 16, borderRadius: 14, background: '#1E293B', color: '#F8FAFC', boxShadow: '0 8px 24px rgba(0,0,0,.35)', fontFamily: 'Segoe UI, sans-serif' }}>
+      <div style={{ fontWeight: 700, marginBottom: 8 }}>Actualización de StockFlow</div>
+      <div style={{ fontSize: 14, lineHeight: 1.45 }}>{status.message}</div>
+      {status.status === 'available' && (
+        <button onClick={() => window.stockflowDesktop?.downloadUpdate()} style={{ border: 0, borderRadius: 8, padding: '9px 14px', marginTop: 12, background: '#2563EB', color: 'white', fontWeight: 700, cursor: 'pointer' }}>
+          Descargar actualización
+        </button>
+      )}
+      {status.status === 'downloading' && (
+        <div style={{ marginTop: 12 }}>
+          <div style={{ height: 7, borderRadius: 8, overflow: 'hidden', background: '#334155' }}>
+            <div style={{ width: String(Math.max(0, Math.min(100, status.percent ?? 0))) + '%', height: '100%', background: '#3B82F6', transition: 'width .25s ease' }} />
+          </div>
+          <div style={{ marginTop: 6, fontSize: 12, color: '#CBD5E1' }}>{status.percent ?? 0}%</div>
+        </div>
+      )}
+      {status.status === 'error' && (
+        <button onClick={() => window.stockflowDesktop?.checkForUpdates()} style={{ border: 0, borderRadius: 8, padding: '9px 14px', marginTop: 12, background: '#2563EB', color: 'white', fontWeight: 700, cursor: 'pointer' }}>
+          Reintentar
         </button>
       )}
     </div>
