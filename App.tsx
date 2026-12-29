@@ -121,16 +121,18 @@ export default function App() {
   useEffect(() => {
     const sessionTimeout = setTimeout(() => setIsSignedIn(false), 8000);
     supabase.auth.getSession()
-      .then(({ data }) => setIsSignedIn(Boolean(data.session)))
+      .then(({ data }) => {
+        setIsSignedIn(Boolean(data.session));
+        if (data.session) window.stockflowDesktop?.notifyLoginSuccess();
+      })
       .catch(() => setIsSignedIn(false));
 
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'SIGNED_IN') {
         setIsSignedIn(true);
+        window.stockflowDesktop?.notifyLoginSuccess();
       } else if (event === 'SIGNED_OUT') {
         setIsSignedIn(false);
-      } else if (event === 'SIGNED_IN') {
-        window.stockflowDesktop?.notifyLoginSuccess();
       }
     });
 

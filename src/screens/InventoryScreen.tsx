@@ -12,6 +12,34 @@ import { useAuthProfile } from '../data/AuthContext';
 
 type ProductFilter = 'all' | 'low' | 'available';
 
+function exportProductsCsv(products: ReturnType<typeof useInventory>['products']) {
+  const columns = [
+    ['SKU', (product: (typeof products)[number]) => product.sku],
+    ['Producto', (product: (typeof products)[number]) => product.name],
+    ['Descripcion', (product: (typeof products)[number]) => product.description ?? ''],
+    ['Categoria', (product: (typeof products)[number]) => product.category],
+    ['Proveedor', (product: (typeof products)[number]) => product.supplier],
+    ['Stock', (product: (typeof products)[number]) => product.stock],
+    ['Stock minimo', (product: (typeof products)[number]) => product.minimum],
+    ['Precio de compra', (product: (typeof products)[number]) => product.purchasePrice],
+    ['Precio de venta', (product: (typeof products)[number]) => product.price],
+  ] as const;
+  const escapeCsv = (value: unknown) => `"${String(value).replace(/"/g, '""')}"`;
+  const rows = [
+    columns.map(([label]) => escapeCsv(label)).join(';'),
+    ...products.map((product) => columns.map(([, getValue]) => escapeCsv(getValue(product))).join(';')),
+  ];
+  const blob = new Blob([`\uFEFF${rows.join('\r\n')}`], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `stockflow-inventario-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
 const PRODUCT_FILTERS: { value: ProductFilter; label: string }[] = [
   { value: 'all', label: 'Todos los productos' },
   { value: 'low', label: 'Solo stock bajo' },
@@ -299,6 +327,18 @@ export default function InventoryScreen() {
                   : `${suppliers.length} proveedores registrados`}
             </Text>
           </View>
+          <View style={styles.headerActions}>
+          {section === 'products' && (
+            <TouchableOpacity
+              style={styles.exportButton}
+              onPress={() => exportProductsCsv(products)}
+              accessibilityRole="button"
+              accessibilityLabel="Exportar inventario a CSV"
+            >
+              <Ionicons name="download-outline" size={19} color="#2563EB" />
+              <Text style={styles.exportButtonText}>Exportar CSV</Text>
+            </TouchableOpacity>
+          )}
           {isAdmin && (
             <TouchableOpacity
               style={styles.headerButton}
@@ -309,6 +349,7 @@ export default function InventoryScreen() {
               <Ionicons name="add" size={24} color="#FFFFFF" />
             </TouchableOpacity>
           )}
+          </View>
         </View>
 
         <View style={styles.sectionTabs}>
@@ -835,6 +876,9 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#F8FAFC' },
   container: { flex: 1, paddingHorizontal: 20, paddingTop: 10 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  exportButton: { minHeight: 42, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1, borderColor: '#BFDBFE', backgroundColor: '#EFF6FF', flexDirection: 'row', alignItems: 'center', gap: 7 },
+  exportButtonText: { color: '#2563EB', fontSize: 12, fontWeight: '800' },
   title: { color: '#0F172A', fontSize: 24, fontWeight: '900' },
   subtitle: { color: '#64748B', fontSize: 13, marginTop: 3 },
   headerButton: { width: 46, height: 46, borderRadius: 14, backgroundColor: '#2563EB', justifyContent: 'center', alignItems: 'center' },
